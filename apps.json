@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Jetcalm",
+    "blurb": "Turbulence forecast for your flight. Made for nervous flyers.",
+    "icon": "icons/jetcalm.png",
+    "ios": "6838153728",
+    "android": "com.jacksondarrow.jetcalm",
+    "web": "https://jetcalm.app/"
+  },
+  {
+    "name": "DangoChains",
+    "blurb": "Daily Japanese word puzzles, built to stick.",
+    "icon": "icons/dangochains.png",
+    "ios": "6757343508",
+    "android": "com.jacksondarrow.dangochains",
+    "web": "https://dangochains.com/"
+  },
+  {
+    "name": "YomuNews",
+    "blurb": "Short Japanese news articles at your JLPT level.",
+    "icon": "icons/yomunews.jpg",
+    "ios": "6752134112",
+    "android": null,
+    "web": "https://yomunews.ottoapp.dev/"
+  },
+  {
+    "name": "Macrospot",
+    "blurb": "Snap your food, a receipt, or a label and log your macros.",
+    "icon": "icons/macrospot.png",
+    "ios": "6841261589",
+    "android": null,
+    "web": "https://macrospot.ottoapp.dev/"
+  },
+  {
+    "name": "Rotinia",
+    "blurb": "A private GLP-1 log you actually own.",
+    "icon": "icons/rotinia.png",
+    "ios": "6838128762",
+    "android": "com.jacksondarrow.rotinia",
+    "web": "https://rotinia.ottoapp.dev/"
+  },
+  {
+    "name": "Latecup",
+    "blurb": "Find coffee shops still open tonight.",
+    "icon": "icons/latecup.png",
+    "ios": "6839014629",
+    "android": "com.jacksondarrow.latecup",
+    "web": "https://latecup.app/"
+  },
+  {
+    "name": "Solei",
+    "blurb": "UV index and a sun-safe timer. Free core, no weekly paywall.",
+    "icon": "icons/solei.png",
+    "ios": "6838112156",
+    "android": "com.jacksondarrow.solei",
+    "web": "https://solei.ottoapp.dev/"
+  },
+  {
+    "name": "Prefetch",
+    "blurb": "Hacker News, ready for airplane mode.",
+    "icon": "icons/prefetch.png",
+    "ios": "6838157855",
+    "android": "com.jacksondarrow.prefetch",
+    "web": "https://prefetch.ottoapp.dev/",
+    "hold": "until 1.0.1 is the live iOS version (Projects BACKLOG #104: no store link while 1.0.0 can lose a saved thread); remove this line then"
+  },
+  {
+    "name": "ResidencyLog",
+    "blurb": "A private day log for state tax residency.",
+    "icon": "icons/residencylog.png",
+    "ios": null,
+    "android": null,
+    "web": "https://residencylog.ottoapp.dev/"
+  }
+]

@@ -71,5 +71,13 @@
     "ios": null,
     "android": null,
     "web": "https://residencylog.ottoapp.dev/"
+  },
+  {
+    "name": "Lapsebook",
+    "blurb": "A photo timelapse you add to on a schedule.",
+    "icon": "icons/lapsebook.png",
+    "ios": null,
+    "android": null,
+    "web": "https://lapsebook.ottoapp.dev/"
   }
 ]

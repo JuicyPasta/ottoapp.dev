@@ -5,9 +5,16 @@
     python3 build.py --check  # exit 1 if index.html would change
 
 A store that can't be reached aborts the build (exit 2) instead of hiding links.
+
+Holds in apps.json (README.md):
+    "hold": "<why>"         no store links at all, whatever the stores say, until the line is removed
+    "hold_below": "1.0.1"   no store links while the US App Store lookup's version is below it (or missing, or not
+                            dotted numbers); they appear by themselves once it is at or above it
+Tests: python3 -m unittest test_build (no network).
 """
 import html
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -26,11 +33,33 @@ def get(url):
         return e.code, b""
 
 
-def ios_live(app_id):
+def ios_listing(app_id):
+    """The US App Store lookup: (on sale, its version). The version is None when the lookup gives none."""
     status, body = get(f"https://itunes.apple.com/lookup?id={app_id}&country=us")
     if status != 200:
         raise RuntimeError(f"App Store lookup {app_id}: HTTP {status}")
-    return json.loads(body)["resultCount"] > 0
+    data = json.loads(body)
+    if not data["resultCount"] > 0:
+        return False, None
+    results = data.get("results") or [{}]
+    hit = next((r for r in results if str(r.get("trackId")) == str(app_id)), results[0])
+    return True, hit.get("version")
+
+
+def version_parts(v):
+    """A dotted version as numbers ("1.0.10" -> [1, 0, 10]); None for anything else (None, "", "1.0.1b", 101)."""
+    if not isinstance(v, str) or not re.fullmatch(r"\d+(\.\d+)*", v.strip()):
+        return None
+    return [int(x) for x in v.strip().split(".")]
+
+
+def at_least(v, minimum):
+    """v is minimum or later, part by part as numbers (1.0.10 > 1.0.9, 1.1 > 1.0.1); False if either isn't one."""
+    a, b = version_parts(v), version_parts(minimum)
+    if a is None or b is None:
+        return False
+    n = max(len(a), len(b))
+    return a + [0] * (n - len(a)) >= b + [0] * (n - len(b))
 
 
 def android_live(package):
@@ -90,10 +119,15 @@ def build():
     apps = json.loads((ROOT / "apps.json").read_text())
     rows = []
     for app in apps:
-        ios = bool(app.get("ios")) and ios_live(app["ios"])
+        ios, version = ios_listing(app["ios"]) if app.get("ios") else (False, None)
         android = bool(app.get("android")) and android_live(app["android"])
-        if app.get("hold"):
+        if app.get("hold"):  # no store link yet, even though the store has it
             print(f"{app['name']}: held ({app['hold']})")
+            ios = android = False
+        elif app.get("hold_below") and not at_least(version, app["hold_below"]):
+            # e.g. "1.0.1": no store link while the version on sale can't be recommended
+            on_sale = version if version else ("no version" if ios else "nothing on sale")
+            print(f"{app['name']}: held (US App Store has {on_sale}, below hold_below {app['hold_below']})")
             ios = android = False
         rows.append((not (ios or android), app, ios, android))
     rows.sort(key=lambda r: r[0])  # live apps first, apps.json order within each group

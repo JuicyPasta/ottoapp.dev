@@ -68,7 +68,7 @@
     "name": "ResidencyLog",
     "blurb": "A private day log for state tax residency.",
     "icon": "icons/residencylog.png",
-    "ios": null,
+    "ios": "6842460358",
     "android": null,
     "web": "https://residencylog.ottoapp.dev/"
   },
@@ -76,7 +76,7 @@
     "name": "Lapsebook",
     "blurb": "A photo timelapse you add to on a schedule.",
     "icon": "icons/lapsebook.png",
-    "ios": null,
+    "ios": "6843141045",
     "android": null,
     "web": "https://lapsebook.ottoapp.dev/"
   }

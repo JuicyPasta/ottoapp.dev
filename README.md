@@ -4,7 +4,7 @@ Homepage for Otto apps (`https://ottoapp.dev/`).
 
 Run `python3 build.py` to refresh `index.html` from `apps.json` (checks the App Store and Google Play so only live store links are shown). `python3 -m unittest test_build` tests the holds below with the stores stubbed (no network).
 
-The review watcher (`Projects/scripts/app-review-watch.py`, every 15 minutes) runs it when an app goes on sale or a new version does, until the committed page links the app (up to 3 days), and commits and pushes `index.html`.
+The hourly site sync (`Projects/scripts/sync_sites.py`, runner job `sites-sync`) keeps `apps.json` and `icons/` synced with `AppKit/release/apps.yml`, upgrades `juicypasta.github.io/<slug>/` links to `<slug>.ottoapp.dev` once live, runs `build.py` (App Store + Google Play), and commits and pushes any change. The review watcher (`Projects/scripts/app-review-watch.py`, every 15 minutes) also rebuilds and pushes `index.html` right after an iOS release goes on sale (up to 3 days).
 
 To keep an app's store links off, in its `apps.json` entry:
 

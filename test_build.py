@@ -106,9 +106,9 @@ class HoldBelow(unittest.TestCase):
         page, _ = run_build(stub({PREFETCH: "1.0.1"}, play=("com.jacksondarrow.prefetch",)))
         self.assertIn("https://play.google.com/store/apps/details?id=com.jacksondarrow.prefetch", card(page, "Prefetch"))
 
-    def test_held_card_is_the_one_on_the_page_today(self):
-        """While 1.0.0 is on sale the Prefetch card comes out byte for byte as committed in index.html."""
-        page, _ = run_build(stub({PREFETCH: "1.0.0"}))
+    def test_live_card_is_the_one_on_the_page_today(self):
+        """With 1.0.1 on sale the Prefetch card comes out byte for byte as committed in index.html."""
+        page, _ = run_build(stub({PREFETCH: "1.0.1"}))
         self.assertEqual(card(page, "Prefetch"), card((HERE / "index.html").read_text(), "Prefetch"))
 
 

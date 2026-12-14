@@ -17,253 +17,506 @@
 <meta name="twitter:image" content="https://ottoapp.dev/otto.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#d4c5b1">
 <style>
   :root {
-    --bg: #ffffff;
-    --ink: #111111;
-    --muted: #666666;
-    --line: #ececec;
-    --accent: #7b4b2a;
-    --accent-soft: #f7efe8;
-    --btn-bg: #111111;
-    --btn-ink: #ffffff;
+    --wall-top: #dfd2c0;
+    --wall: #d3c3ae;
+    --wall-deep: #c4b29b;
+
+    --wood-hi: #be9163;
+    --wood-top: #aa7a4c;
+    --wood-mid: #885932;
+    --wood-face: #714726;
+    --wood-dark: #543319;
+
+    --nook: #bfa990;
+    --nook-upcoming: #b69f85;
+    --card-top: #ece0ce;
+    --card-bg: #e5d6c1;
+    --card-border: rgba(84, 51, 25, 0.22);
+
+    --ink: #2a1b12;
+    --muted: #5d4737;
+    --accent: #7f4620;
+    --accent-soft: #dbc7ae;
+
+    --btn-bg: #3a2619;
+    --btn-ink: #f3e8d8;
+    --btn-ghost-bg: rgba(246, 236, 222, 0.65);
+    --btn-ghost-border: rgba(84, 51, 25, 0.3);
   }
+
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 85% 420px at 50% 0%, var(--wall-top) 0%, var(--wall) 52%, var(--wall-deep) 100%);
     color: var(--ink);
-    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font: 15px/1.45 "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
 
   .wrap {
-    max-width: 820px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 16px 24px 36px;
   }
 
-  /* Top bar */
-  .topbar {
+  /* Cozy header perched right above the top wooden crown */
+  .shelf-header {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    padding: 24px 0 0;
+    gap: 20px;
+    padding: 4px 16px 0;
+  }
+  .header-left {
+    padding-bottom: 12px;
+    max-width: 720px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 14px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: -0.02em;
-  }
-  .brand img {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: block;
-  }
-  .topbar-link {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--muted);
-  }
-  .topbar-link:hover { color: var(--ink); }
-
-  /* Hero */
-  .hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    padding: 52px 0 44px;
-  }
-  .hero-copy { max-width: 480px; }
-  .hero h1 {
-    margin: 0;
-    font-size: clamp(34px, 5vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
     font-weight: 800;
+    font-size: 27px;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--ink);
   }
-  .hero p {
-    margin: 14px 0 0;
-    font-size: 18px;
-    line-height: 1.5;
+  .brand-tagline {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
     color: var(--muted);
   }
-  .mascot {
+
+  /* Otto & cozy shelf trinkets sitting directly on the top wooden ledge */
+  .top-ledge-crew {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
     flex: none;
-    width: 176px;
-    height: 176px;
+    margin-bottom: -6px;
+    position: relative;
+    z-index: 3;
+  }
+  .trinket {
     display: block;
+    flex: none;
+    filter: drop-shadow(0 3px 4px rgba(48, 27, 11, 0.25));
   }
+  .trinket-plant { width: 44px; height: 53px; margin-bottom: 1px; }
+  .trinket-mug { width: 38px; height: 40px; margin-bottom: 1px; }
+  .mascot {
+    display: block;
+    flex: none;
+    width: 90px;
+    height: auto;
+    filter: drop-shadow(0 5px 8px rgba(48, 27, 11, 0.3));
+    transform-origin: 50% 92%;
+    transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.5, 1);
+  }
+  .mascot:hover { transform: translateY(-4px) rotate(-3deg); }
 
-  /* Divider */
-  .divider {
+  /* Wooden Bookcase Frame */
+  .bookcase {
+    position: relative;
+    background: var(--nook);
+    border-radius: 14px;
+    border-left: 14px solid var(--wood-face);
+    border-right: 14px solid var(--wood-face);
+    border-top: 14px solid var(--wood-mid);
+    border-bottom: 17px solid var(--wood-dark);
+    box-shadow:
+      0 22px 46px -18px rgba(40, 22, 8, 0.48),
+      0 6px 14px -4px rgba(40, 22, 8, 0.25),
+      inset 0 14px 20px -10px rgba(40, 22, 8, 0.36),
+      inset 10px 0 18px -10px rgba(40, 22, 8, 0.26),
+      inset -10px 0 18px -10px rgba(40, 22, 8, 0.26);
+    overflow: hidden;
+  }
+  .bookcase::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     height: 2px;
-    background: var(--accent);
-    opacity: 0.2;
-    border: 0;
-    margin: 0 0 40px;
+    background: rgba(255, 220, 178, 0.22);
+    pointer-events: none;
+    z-index: 4;
   }
 
-  /* App groups */
-  .group-block { margin-bottom: 48px; }
+  /* Shelf Sections */
+  .group-block {
+    position: relative;
+    margin: 0;
+    background:
+      linear-gradient(180deg, rgba(56, 32, 13, 0.16) 0px, rgba(56, 32, 13, 0) 20px),
+      var(--nook);
+  }
+  .group-block.upcoming {
+    background:
+      linear-gradient(180deg, rgba(56, 32, 13, 0.18) 0px, rgba(56, 32, 13, 0) 22px),
+      var(--nook-upcoming);
+  }
+
+  /* Small library shelf plaque */
   .group-label {
-    margin: 0 0 18px;
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 12px 0 0 16px;
+    padding: 3px 11px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #e8d8c1 0%, #dbc6aa 100%);
+    border: 1px solid rgba(84, 51, 25, 0.26);
+    box-shadow:
+      0 2px 4px rgba(40, 22, 8, 0.18),
+      inset 0 1px 0 rgba(255, 245, 232, 0.55);
+    font-size: 10.5px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.09em;
     color: var(--accent);
   }
+  .group-label::before,
+  .group-label::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #966a41;
+    box-shadow: inset 0 1px 1px rgba(40, 22, 8, 0.4);
+  }
+
+  /* Responsive Shelf Grid — continuous wooden planks via pure CSS */
   .apps {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 32px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    position: relative;
+    overflow: hidden;
   }
+
+  /* Each app sits like a cute little object grounded right on the wooden shelf */
   .app {
+    position: relative;
     display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    padding: 14px 9px 25px;
+    min-width: 0;
   }
-  .app-icon-link { flex: none; display: block; }
+
+  /* Angled wooden shelf top surface (what the objects sit on) */
+  .app::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 13px;
+    height: 9px;
+    background: linear-gradient(180deg, #9f7044 0%, var(--wood-hi) 100%);
+    border-top: 1px solid rgba(255, 226, 188, 0.26);
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* Thick wooden shelf front face + warm shadow onto the nook below */
+  .app::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 13px;
+    background: linear-gradient(180deg, var(--wood-mid) 0%, var(--wood-face) 72%, var(--wood-dark) 100%);
+    border-top: 1px solid rgba(255, 220, 178, 0.2);
+    box-shadow: 0 7px 14px -3px rgba(36, 19, 7, 0.44);
+    z-index: 2;
+    pointer-events: none;
+  }
+  /* Stretch the last item's plank across any remaining empty slots on a partial row */
+  .app:last-child::before,
+  .app:last-child::after {
+    right: -2400px;
+  }
+
+  /* App icon perched like a little figurine above its shelf bookplate */
+  .app-icon-link {
+    position: relative;
+    z-index: 3;
+    display: block;
+    margin-bottom: -13px;
+    text-decoration: none;
+    transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.5, 1);
+  }
+  .app:nth-child(odd):hover .app-icon-link {
+    transform: translateY(-6px) rotate(-2.2deg) scale(1.04);
+  }
+  .app:nth-child(even):hover .app-icon-link {
+    transform: translateY(-6px) rotate(2.2deg) scale(1.04);
+  }
   .app img {
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
     border-radius: 15px;
     display: block;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    flex: none;
+    border: 1px solid rgba(58, 34, 14, 0.22);
+    box-shadow:
+      0 8px 14px -4px rgba(38, 20, 8, 0.38),
+      0 2px 4px rgba(38, 20, 8, 0.2);
   }
-  .app-body { min-width: 0; flex: 1; }
+
+  /* Cozy warm-paper shelf stand — natural object height resting right on the plank */
+  .app-body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bg) 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 11px 11px 5px 5px;
+    padding: 18px 9px 9px;
+    box-shadow:
+      0 5px 10px -3px rgba(40, 22, 8, 0.34),
+      0 2px 0 rgba(70, 40, 17, 0.18),
+      inset 0 1px 0 rgba(255, 246, 232, 0.58);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .app:hover .app-body {
+    transform: translateY(-2px);
+    box-shadow:
+      0 9px 16px -4px rgba(40, 22, 8, 0.38),
+      0 2px 0 rgba(70, 40, 17, 0.18),
+      inset 0 1px 0 rgba(255, 246, 232, 0.7);
+  }
+
   .app h2 {
     margin: 0;
-    font-size: 18px;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    font-size: 14px;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
     font-weight: 700;
+    color: var(--ink);
   }
   .app-name { text-decoration: none; }
-  .app-name:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .blurb {
-    margin: 5px 0 0;
-    font-size: 15px;
-    line-height: 1.45;
-    color: var(--muted);
+  .app-name:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
+
+  .blurb {
+    margin: 3px 0 0;
+    font-size: 11.8px;
+    line-height: 1.35;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   .links {
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    justify-content: center;
+    gap: 5px;
   }
   .btn {
     display: inline-block;
-    padding: 6px 13px;
+    padding: 3.5px 9.5px;
     border-radius: 999px;
     background: var(--btn-bg);
     color: var(--btn-ink);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 11.2px;
     font-weight: 600;
-    transition: opacity 0.15s ease;
+    line-height: 1.35;
+    transition: background-color 0.15s ease, transform 0.12s ease;
   }
-  .btn:hover { opacity: 0.82; }
+  .btn:hover {
+    background: #523522;
+    transform: translateY(-1px);
+  }
   .btn.ghost {
-    background: transparent;
+    background: var(--btn-ghost-bg);
     color: var(--ink);
-    border: 1px solid #d4d4d4;
+    border: 1px solid var(--btn-ghost-border);
   }
-  .btn.ghost:hover { border-color: var(--ink); opacity: 1; }
+  .btn.ghost:hover {
+    background: rgba(250, 242, 230, 0.9);
+    border-color: var(--accent);
+  }
+
   .rate {
-    margin: 8px 0 0;
-    font-size: 13px;
+    margin: 4px 0 0;
+    font-size: 10.8px;
+    line-height: 1.3;
     color: var(--muted);
   }
   .rate a {
     color: var(--muted);
     text-decoration: none;
   }
-  .rate a:hover { color: var(--ink); text-decoration: underline; }
+  .rate a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
   .soon {
     display: inline-block;
-    margin-left: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     color: var(--accent);
     background: var(--accent-soft);
+    border: 1px solid rgba(127, 70, 32, 0.22);
     border-radius: 999px;
-    padding: 2px 8px;
-    vertical-align: 2px;
+    padding: 1px 7px;
+  }
+  .app h2 .soon {
+    display: table;
+    margin: 3px auto 0;
+  }
+
+  .upcoming .app-body {
+    background: linear-gradient(180deg, #e5d7c3 0%, #decbb3 100%);
   }
   .upcoming .app img { opacity: 0.92; }
 
+  /* Hide the bottom plank lip on the final section since the bookcase plinth sits right below it */
+  .group-block:last-child .apps {
+    margin-bottom: -13px;
+  }
+
   /* Footer */
   footer {
-    padding: 12px 0 56px;
+    padding: 14px 8px 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    font-size: 14px;
+    gap: 10px;
+    font-size: 12.5px;
     color: var(--muted);
   }
   footer a {
     color: var(--muted);
     text-decoration: none;
   }
-  footer a:hover { color: var(--ink); text-decoration: underline; }
+  footer a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
 
-  @media (max-width: 680px) {
-    .hero {
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 18px;
-      padding: 36px 0 32px;
+  /* Responsive shelf column counts — continuous planks adapt automatically */
+  @media (max-width: 1060px) {
+    .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wrap { padding: 12px 16px 30px; }
+  }
+  @media (max-width: 600px) {
+    .shelf-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 4px 6px 0;
     }
-    .mascot { width: 128px; height: 128px; }
-    .apps { grid-template-columns: 1fr; gap: 22px; }
+    .header-left { padding-bottom: 4px; }
+    .brand-row { justify-content: center; gap: 3px 10px; }
+    .brand { font-size: 24px; }
+    .brand-tagline { font-size: 14px; }
+    .hero-sub { font-size: 13px; }
+    .top-ledge-crew { margin-bottom: -6px; }
+    .mascot { width: 80px; }
+    .trinket-plant { width: 38px; height: 46px; }
+    .trinket-mug { width: 34px; height: 36px; }
+    .bookcase {
+      border-left-width: 9px;
+      border-right-width: 9px;
+      border-top-width: 11px;
+      border-bottom-width: 13px;
+      border-radius: 11px;
+    }
+    .group-label { margin: 10px 0 0 10px; }
+    .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app { padding: 12px 6px 24px; }
+    .app img { width: 56px; height: 56px; border-radius: 14px; }
+    .app-body { padding: 17px 7px 8px; }
+    .app h2 { font-size: 13px; }
+    .blurb { font-size: 11.2px; }
+    .btn { padding: 3.5px 8px; font-size: 10.8px; }
+    footer { justify-content: center; text-align: center; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar">
-    <a class="brand" href="./">
-      <img src="favicon.png" alt="" width="34" height="34">
-      <span>Otto</span>
-    </a>
-    <a class="topbar-link" href="mailto:dangochains@googlegroups.com?subject=Otto">Contact</a>
+  <header class="shelf-header">
+    <div class="header-left">
+      <div class="brand-row">
+        <a class="brand" href="./">Otto</a>
+        <span class="brand-tagline">Small, honest apps.</span>
+      </div>
+      <p class="hero-sub">Focused tools for iPhone and Android — clear pricing, no ad clutter, and built to respect your data.</p>
+    </div>
+
+    <div class="top-ledge-crew">
+      <!-- Cozy little potted succulent sitting on the top shelf -->
+      <svg class="trinket trinket-plant" viewBox="0 0 56 68" fill="none" aria-hidden="true">
+        <path d="M28 38 C22 28, 12 24, 13 15 C20 15, 26 22, 28 31 Z" fill="#759267" stroke="#53311e" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M28 38 C34 28, 44 24, 43 15 C36 15, 30 22, 28 31 Z" fill="#648057" stroke="#53311e" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M28 37 C23 23, 24 11, 28 6 C32 11, 33 23, 28 37 Z" fill="#84a275" stroke="#53311e" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M13 38 H43 L39 61 C38.6 63.2, 36.8 64.5, 34.6 64.5 H21.4 C19.2 64.5, 17.4 63.2, 17 61 Z" fill="#bd704b" stroke="#53311e" stroke-width="2.6" stroke-linejoin="round"/>
+        <rect x="10" y="34" width="36" height="7" rx="3.2" fill="#ca7e58" stroke="#53311e" stroke-width="2.6"/>
+      </svg>
+
+      <img class="mascot" src="otto-cutout.png" alt="Otto the otter mascot waving from the top of the bookshelf" width="90" height="116" fetchpriority="high">
+
+      <!-- Cozy warm mug with gentle steam -->
+      <svg class="trinket trinket-mug" viewBox="0 0 52 54" fill="none" aria-hidden="true">
+        <path d="M16 15 C14 11, 18 9, 16 5" stroke="#967a62" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M25 14 C23 10, 27 8, 25 4" stroke="#967a62" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M35 27 C42 27, 45 31, 45 36 C45 41, 42 44, 35 44" stroke="#53311e" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M9 21 H36 V42 C36 47, 32 50, 27 50 H18 C13 50, 9 47, 9 42 Z" fill="#eadbc5" stroke="#53311e" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M12 24 H33" stroke="#cca982" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="22.5" cy="35.5" r="3.2" fill="#cf8a5e"/>
+      </svg>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>Small, honest apps.</h1>
-        <p>Focused tools for iPhone and Android — clear pricing, no ad clutter, and built to respect your data.</p>
-      </div>
-      <img class="mascot" src="otto.png" alt="Otto the otter mascot waving hello" width="176" height="176" fetchpriority="high">
-    </section>
-
-    <hr class="divider">
-
+  <main class="bookcase">
 <!--APPS-->
   </main>
 

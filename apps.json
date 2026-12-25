@@ -56,15 +56,6 @@
     "web": "https://solei.ottoapp.dev/"
   },
   {
-    "name": "Prefetch",
-    "blurb": "Hacker News, ready for airplane mode.",
-    "icon": "icons/prefetch.png",
-    "ios": "6838157855",
-    "android": "com.jacksondarrow.prefetch",
-    "web": "https://prefetch.ottoapp.dev/",
-    "hold_below": "1.0.1"
-  },
-  {
     "name": "ResidencyLog",
     "blurb": "A private day log for state tax residency.",
     "icon": "icons/residencylog.png",

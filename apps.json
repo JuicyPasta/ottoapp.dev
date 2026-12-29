@@ -94,5 +94,13 @@
     "ios": "6846634185",
     "android": null,
     "web": "https://juicypasta.github.io/bothhalves/"
+  },
+  {
+    "name": "Repkeep",
+    "blurb": "Jackson's Hevy account and `~/code/Fitness`, read 2026-12-28.",
+    "icon": "icons/repkeep.png",
+    "ios": "6853399980",
+    "android": null,
+    "web": null
   }
 ]

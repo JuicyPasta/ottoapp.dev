@@ -88,14 +88,6 @@
     "web": "https://juicypasta.github.io/wordspar/"
   },
   {
-    "name": "Both Halves",
-    "blurb": "Cut a flatworm, grow two.",
-    "icon": "icons/bothhalves.png",
-    "ios": "6846634185",
-    "android": null,
-    "web": "https://juicypasta.github.io/bothhalves/"
-  },
-  {
     "name": "Repkeep",
     "blurb": "Jackson's Hevy account and `~/code/Fitness`, read 2026-12-28.",
     "icon": "icons/repkeep.png",
